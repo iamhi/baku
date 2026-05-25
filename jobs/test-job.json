@@ -1,0 +1,17 @@
+{
+  "id": "test-job",
+  "name": "Test Job",
+  "cron": "* * * * *",
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash"
+  },
+  "prompts": {
+    "system_path": "./prompts/test-system.md",
+    "user_path": "./prompts/test-user.md"
+  },
+  "output": {
+    "target_identifier": "admin@admin.com",
+    "title_template": "Test Report - {YYYY-MM-DD}"
+  }
+}
