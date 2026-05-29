@@ -7,13 +7,14 @@ import { generateContent } from './llm/index.js';
 import { publishDocument } from './publisher.js';
 import { formatTitle, readPrompt } from './utils.js';
 
-const jobSchema = Joi.object({
+export const jobSchema = Joi.object({
   id: Joi.string().required(),
   name: Joi.string().required(),
   cron: Joi.string().required(),
   llm: Joi.object({
     provider: Joi.string().valid('gemini', 'ollama').required(),
     model: Joi.string().required(),
+    tools: Joi.array().items(Joi.string()).optional(),
   }).required(),
   prompts: Joi.object({
     system_path: Joi.string().required(),
@@ -39,6 +40,7 @@ const runJob = async (job) => {
       job.llm.model,
       systemPrompt,
       userPrompt,
+      job.llm.tools,
     );
 
     const title = formatTitle(job.output.title_template);

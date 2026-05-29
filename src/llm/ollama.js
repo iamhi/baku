@@ -1,6 +1,11 @@
+import logger from '../logger.js';
 import config from '../config.js';
 
-export const generateOllamaContent = async (model, systemPrompt, userPrompt) => {
+export const generateOllamaContent = async (model, systemPrompt, userPrompt, tools = []) => {
+  if (tools.length > 0) {
+    logger.warn(`Ollama provider does not currently support tools: ${tools.join(', ')}`);
+  }
+
   const response = await fetch(`${config.ollamaBaseUrl}/api/generate`, {
     method: 'POST',
     headers: {
